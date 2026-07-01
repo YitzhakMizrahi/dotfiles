@@ -8,7 +8,7 @@
 # Gruvbox Dark (medium) — matches the tmux status palette:
 #   bg=#3c3836 fg=#ebdbb2 green=#b8bb26 yellow=#fabd2f
 #   gray=#928374 orange=#d79921 border=#504945
-theme = Gruvbox Dark
+theme = Gruvbox Dark Hard
 
 # ── Font ───────────────────────────────────────────────────────
 # Fallback chain mirrors WezTerm. First match wins.

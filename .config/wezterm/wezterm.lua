@@ -13,16 +13,13 @@ if is_windows then
 end
 
 -- ── Font & Rendering ───────────────────────────────────────────
+-- Mirrors Ghostty: same family chain, Regular weight, size 13, default line height.
 config.font = wezterm.font_with_fallback({
-  {
-    family = is_windows and "JetBrainsMono NFM" or "JetBrainsMono Nerd Font",
-    weight = "Medium",
-  },
+  is_windows and "JetBrainsMono NFM" or "JetBrainsMono Nerd Font",
+  "JetBrains Mono",
   "CaskaydiaCove Nerd Font",
-  "FiraCode Nerd Font",
 })
-config.font_size = 12.5
-config.line_height = 1.1
+config.font_size = 13
 
 if is_linux then
   config.freetype_load_target = "Normal"
@@ -30,7 +27,29 @@ if is_linux then
 end
 
 -- ── Color Scheme ───────────────────────────────────────────────
-config.color_scheme = "Gruvbox dark, soft (base16)"
+-- Custom scheme with byte-for-byte values from Ghostty's bundled
+-- `Gruvbox Dark Hard` theme (/usr/share/ghostty/themes/Gruvbox Dark Hard),
+-- so the two terminals render identical colors.
+config.color_schemes = {
+  ["Gruvbox Dark Hard (Ghostty)"] = {
+    background = "#1d2021",
+    foreground = "#ebdbb2",
+    cursor_bg = "#ebdbb2",
+    cursor_fg = "#1d2021",
+    cursor_border = "#ebdbb2",
+    selection_bg = "#665c54",
+    selection_fg = "#ebdbb2",
+    ansi = {
+      "#1d2021", "#cc241d", "#98971a", "#d79921",
+      "#458588", "#b16286", "#689d6a", "#a89984",
+    },
+    brights = {
+      "#928374", "#fb4934", "#b8bb26", "#fabd2f",
+      "#83a598", "#d3869b", "#8ec07c", "#ebdbb2",
+    },
+  },
+}
+config.color_scheme = "Gruvbox Dark Hard (Ghostty)"
 
 -- ── Cursor ─────────────────────────────────────────────────────
 config.default_cursor_style = "BlinkingBar"
@@ -38,7 +57,8 @@ config.cursor_blink_rate = 500
 config.cursor_thickness = 2
 
 -- ── UI / Chrome ────────────────────────────────────────────────
-config.window_decorations = "RESIZE"
+-- No chrome — drag with Ctrl+Shift+left-click (bound below).
+config.window_decorations = "NONE"
 config.use_fancy_tab_bar = false
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = true
