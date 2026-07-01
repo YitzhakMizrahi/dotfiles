@@ -1,0 +1,32 @@
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
+[projects."/home/yzk/dev/riptide"]
+trust_level = "trusted"
+
+[projects."/home/yzk/dev/dotfiles-polish"]
+trust_level = "trusted"
+
+[projects."/tmp/riptide-532-dogfood"]
+trust_level = "trusted"
+
+[projects."/home/yzk/dev/codex-text"]
+trust_level = "trusted"
+
+[projects."/tmp/riptide-ack-dogfood"]
+trust_level = "trusted"
+
+[tui]
+theme = "gruvbox-dark"
+status_line = ["context-remaining", "five-hour-limit", "weekly-limit"]
+terminal_title = ["app-name", "git-branch"]
+status_line_use_colors = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+
+[features]
+memories = true
+
+[memories]
+use_memories = false
+generate_memories = false
