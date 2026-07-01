@@ -35,6 +35,7 @@ brew "yazi"                # Terminal file manager
 brew "btop"                # System monitor
 brew "starship"            # Cross-shell prompt
 brew "tldr"                # Simplified man pages
+brew "tokei"               # Fast code statistics: counts lines, files, comments, blanks by language
 brew "fastfetch"           # System info (replaces neofetch)
 brew "ffmpeg"              # Audio/video swiss-army knife (transcoding, thumbs, capture, transitive dep of yt-dlp, whisper, etc.)
 
