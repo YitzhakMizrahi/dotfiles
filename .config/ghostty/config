@@ -25,8 +25,7 @@ cursor-style-blink = true
 window-padding-x = 10
 window-padding-y = 6
 window-padding-balance = true
-background-opacity = 0.95
-background-blur = 20
+window-padding-color = extend
 
 # ── Shell ──────────────────────────────────────────────────────
 # Launch zsh as a login shell so .zprofile + .zshrc (Starship,
