@@ -91,10 +91,8 @@ _zshrc_timing_log "mise"
 #     gnome-keyring (PAM-unlocked with GDM password), keys persist until
 #     logout.
 #   macOS: launchd's ssh-agent with Keychain integration.
-#   WSL / headless / CI: no session manager — spawn one ssh-agent pinned
-#     to a stable socket under XDG_RUNTIME_DIR so every shell and tmux
-#     pane reuses it (instead of stacking one per terminal — the prior
-#     bug that caused "no identities" after idle/resume).
+#   With no session agent, shells with XDG_RUNTIME_DIR share one
+#     ssh-agent socket there. Shells without it skip the fallback.
 #
 # ssh-add -l exit codes: 0 = keys loaded, 1 = none loaded, 2 = no agent.
 
@@ -106,8 +104,8 @@ ssh-add -l >/dev/null 2>&1
 if [[ $? -eq 2 ]]; then
   if [[ -S "${XDG_RUNTIME_DIR:-}/gcr/ssh" ]]; then
     export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
-  else
-    _ssh_sock="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/ssh-agent.sock"
+  elif [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
+    _ssh_sock="$XDG_RUNTIME_DIR/ssh-agent.sock"
     export SSH_AUTH_SOCK="$_ssh_sock"
     ssh-add -l >/dev/null 2>&1
     if [[ $? -eq 2 ]]; then
